@@ -1,0 +1,19 @@
+
+<form method="post">
+
+    {% csrf_token %}
+
+Nome: <input type="text" name="nome">
+<br>
+E-mail: <input type="email" name="email">
+<br><br>
+<!-- Senha: <input type="password" name="senha"> --> <!-- depois vejo como troca senha -->
+
+<button type="submit">Salvar</button>
+<button><a href="/home/configuracoes/meusDados/">Cancelar</a></button>
+
+
+
+
+
+</form>

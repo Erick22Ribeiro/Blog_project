@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Início</h1>
+        <p>Olá, {{ user.first_name }}</p>
+        <nav>
+            <a href="configuracoes/">Configurações</a> |
+            <a href="{% url 'posts' %}">Posts</a> |
+            <a href="">sobre</a>
+        </nav>
+
+    </header>
+    <hr>
+
+    <form method="post">
+        {% csrf_token %}
+        Título: <input type="text" name="titulo">
+        <br>
+        <textarea name="conteudo" placeholder="conteúdo"></textarea>
+        <button type="submit">Publicar</button>
+    </form>
+
+    {% for post in posts %}
+        <div >
+            <h3>{{ post.titulo }}</h3>
+            <p>{{ post.conteudo }}</p>
+            <small>Por {{ post.autor.first_name }} em {{ post.created_at|date:"d/m/y h:i "}}</small>
+        </div>
+
+    {% empty %}
+    <p>Nenhum post ainda</p>
+
+    {% endfor %}
+
+
+
+
+    {% block content %}
+    <!-- conteúdo das páginas vai entrar aqui -->
+    {% endblock %}
+
+    <hr>
+    <footer>
+        <p>© 2025 - Projeto Django</p>
+    </footer>
+
+</body>
+
+</html>

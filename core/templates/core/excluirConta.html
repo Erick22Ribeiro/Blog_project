@@ -1,0 +1,8 @@
+<h2>Tem certeza que deseja excluir sua conta?</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">excluir</button>
+    <button><a href="/home/configuracoes/meusDados/">Cancelar</a></button>
+    
+</form>

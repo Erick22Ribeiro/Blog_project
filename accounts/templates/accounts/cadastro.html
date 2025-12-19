@@ -1,0 +1,14 @@
+<h1>cadastro</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+Nome: <input type="text" name="nome">
+<br>
+E-mail: <input type="email" name="email">
+<br>
+Senha: <input type="password" name="senha">
+
+<input type="submit">
+
+</form>

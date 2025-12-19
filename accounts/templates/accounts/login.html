@@ -1,0 +1,20 @@
+
+
+<h1>Login</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    E-mail: <input type="email" name="email">
+    <br>
+    Senha: <input type="password" name="senha">
+
+    <button type="submit">Login</button>
+
+    <br><br>
+
+    <!-- <h3>Se não possui cadastro, <a href="/cadastro/">cadastre-se</a></h3> -->
+
+    <h3>Não possui cadastro, <a href="{% url 'accounts:cadastro' %}">cadastre-se</a></h3> <!-- jeito melhor do django -->
+</form>
+

@@ -1,0 +1,22 @@
+<h1>Seus posts</h1>
+<button><a href="{% url 'home' %}">Voltar</a></button>
+
+{% for post in posts %}
+<div>
+    <h3>{{ post.titulo }}</h3>
+    <p>{{ post.conteudo }}</p>
+    <small>Por {{ post.autor.first_name }} em {{ post.created_at|date:"d/m/y h:i "}}</small>
+    <br><br>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="post_id" value="{{ post.id }}">
+        <button type="submit">Excluir</button>
+    </form>
+
+</div>
+
+{% empty %}
+<p>Nenhum post ainda</p>
+
+{% endfor %}
